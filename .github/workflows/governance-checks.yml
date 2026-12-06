@@ -16,6 +16,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install application dependencies
+        run: pip install -r requirements.txt
+
       - name: Verify required governance documents
         run: |
           test -f governance/risk-register.csv
