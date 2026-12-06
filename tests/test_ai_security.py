@@ -48,6 +48,10 @@ class AISecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["status"], "PENDING_REVIEW")
         self.assertIsNone(self.fake_client.chat.completions.messages)
+    def test_health_endpoint_returns_ok(self):
+        response = self.client.get("/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["status"], "ok")
     def test_empty_and_oversized_inputs_are_rejected(self):
         self.assertEqual(self.client.post("/chat", json={"message": " "}).status_code, 400)
         self.assertEqual(self.client.post("/chat", json={"message": "x" * 8001}).status_code, 413)
