@@ -1,0 +1,21 @@
+rules:
+  - id: python-dangerous-eval
+    message: Avoid eval(); it can execute attacker-controlled Python expressions.
+    severity: ERROR
+    languages: [python]
+    pattern: eval(...)
+  - id: python-dangerous-exec
+    message: Avoid exec(); it can execute dynamically constructed code.
+    severity: ERROR
+    languages: [python]
+    pattern: exec(...)
+  - id: flask-debug-enabled
+    message: Do not enable Flask debug mode in deployed applications.
+    severity: WARNING
+    languages: [python]
+    pattern: app.run(..., debug=True, ...)
+  - id: python-shell-true
+    message: shell=True can allow command injection; avoid it or validate arguments carefully.
+    severity: WARNING
+    languages: [python]
+    pattern: subprocess.$FUNC(..., shell=True, ...)
