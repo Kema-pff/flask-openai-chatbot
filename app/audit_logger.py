@@ -1,6 +1,5 @@
 """Privacy-conscious JSON Lines audit logging for governance events."""
 import json
-import logging
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,5 +27,5 @@ def write_audit_event(event_type: str, *, details: dict[str, Any] | None = None,
     destination = Path(log_path or os.getenv("AUDIT_LOG_PATH", "logs/audit.log"))
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("a", encoding="utf-8") as audit_file:
-        audit_file.write(json.dumps(record, ensure_ascii=False, default=str) + "\\n")
+        audit_file.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
     return record
