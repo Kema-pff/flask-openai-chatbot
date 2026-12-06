@@ -13,7 +13,7 @@ def mask_pii(text: str) -> tuple[str, bool]:
 
     def replace_phone(match: re.Match[str]) -> str:
         candidate = match.group(0)
-        digits = re.sub(r"\\D", "", candidate)
+        digits = re.sub(r"\D", "", candidate)
         return "[PHONE]" if 7 <= len(digits) <= 15 else candidate
 
     masked = PHONE_PATTERN.sub(replace_phone, masked)
