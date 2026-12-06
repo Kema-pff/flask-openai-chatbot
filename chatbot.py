@@ -10,7 +10,7 @@ from app.privacy import mask_pii
 
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "local-development-key-change-before-deploy")
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.urandom(32)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.getenv("COOKIE_SECURE", "false").lower() == "true"
@@ -22,6 +22,11 @@ def get_openai_client():
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is not configured")
     return OpenAI(api_key=api_key)
+
+
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok"}), 200
 
 
 @app.route("/")
