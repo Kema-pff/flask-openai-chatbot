@@ -1,0 +1,25 @@
+name: AI Governance Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify required governance documents
+        run: |
+          test -f governance/risk-register.csv
+          test -f governance/ai-governance-policy.md
+
+      - name: Run governance unit tests
+        run: python -m unittest discover -s tests -v

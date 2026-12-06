@@ -61,7 +61,8 @@
   </style>
 </head>
 <body>
-  <h1>thezachstack Chatbot</h1>
+  <h1>AI Customer Support Assistant</h1>
+  <p role="note">You are chatting with an AI assistant. Responses may be inaccurate; consequential decisions require human review.</p>
   <div id="chat-box"></div>
   <div id="input-area">
     <input type="text" id="message" placeholder="Type your message..." />
@@ -76,7 +77,10 @@
       if (!userMessage) return;
 
       // Display your message
-      chatBox.innerHTML += `<div class='user'><b>You:</b> ${userMessage}</div>`;
+      const userLine = document.createElement("div");
+      userLine.className = "user";
+      userLine.textContent = "You: " + userMessage;
+      chatBox.appendChild(userLine);
       messageInput.value = "";
 
       // Send message to Flask backend
@@ -89,7 +93,10 @@
       const data = await response.json();
 
       // Display chatbot's response
-      chatBox.innerHTML += `<div class='bot'><b>Bot:</b> ${data.response}</div>`;
+      const botLine = document.createElement("div");
+      botLine.className = "bot";
+      botLine.textContent = "Bot: " + (data.response || data.error || "No response received.");
+      chatBox.appendChild(botLine);
       chatBox.scrollTop = chatBox.scrollHeight;
     }
   </script>

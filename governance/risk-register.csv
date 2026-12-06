@@ -1,0 +1,8 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R-01,Prompt injection may manipulate the assistant into ignoring intended instructions,Medium,High,High,Apply input controls and monitor suspicious requests; review prompts and model behavior,Application Owner
+R-02,Email addresses or phone numbers may be disclosed to the external AI provider,Medium,High,High,Mask detected email addresses and phone numbers before model submission,Privacy Owner
+R-03,The model may produce inaccurate or misleading answers,High,Medium,High,Inform users that outputs are AI-generated and require human validation for consequential decisions,Support Lead
+R-04,High-impact financial medical legal or employment decisions may be made without human oversight,Medium,High,High,Route sensitive decision requests to PENDING_REVIEW and do not call the model,Human Review Owner
+R-05,Conversation history may be exposed across users or retained longer than necessary,Medium,High,High,Keep conversation history in per-user sessions and limit retained message count,Application Owner
+R-06,Audit records may accidentally contain personal data or credentials,Medium,High,High,Log event metadata only and prohibit raw prompts, API keys, tokens, and passwords,Security Owner
+R-07,Unauthorized access to the chatbot may expose service functionality,Low,High,Medium,Deploy behind approved authentication and restrict production access,Security Owner
